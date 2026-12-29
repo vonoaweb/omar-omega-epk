@@ -88,3 +88,15 @@ cráteres con semilla fija y halo. Clic = saltar; `prefers-reduced-motion` la om
 - Publicar cambios de código: `npx wrangler@4.40.0 deploy` (un `git push` ya NO publica).
 - Lo que Omar edita en `/admin.html` se ve al momento en la página y en ≤2 min para los bots.
 - `vercel.json`: la dirección vieja de Vercel redirige todo a omaromega.com.
+
+## Disco, videos y bookers (29-dic-2026)
+- Secciones nuevas en `index.html`: **El disco** (`disco`), **más videos** (`masVideos`) y **Para bookers** (`bookers`).
+  Nacen apagadas; los actos y el menú se numeran solos según lo que esté prendido.
+- Todo se edita en `/admin.html`: también la cinta negra, las etiquetas, los actos y las plataformas. Se pegan links
+  completos de YouTube y Spotify; el panel saca el ID. La guía para Omar está arriba del panel.
+- **Lo apagado se guarda cifrado** en `data._borrador` (AES-GCM, llave PBKDF2 de la frase secreta), porque la tabla
+  `omar_epk` se lee sin contraseña. Si cambia la frase, antes hay que abrir y volver a guardar, o el borrador se pierde.
+  Las imágenes subidas (portada) sí quedan en el bucket público.
+- **Vista previa**: `/?previa=1` lee el borrador de `localStorage` del mismo navegador y lo muestra todo prendido.
+- El cambio de día a noche se mide en pixeles contra la sección del video. Antes era por porcentaje y en celular
+  las fotos quedaban con letra clara sobre fondo claro.

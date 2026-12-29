@@ -24,8 +24,8 @@
   fieldset{border:2px solid var(--ink);padding:1.4rem;margin-bottom:2rem}
   legend{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;padding:0 .6rem;background:var(--paper)}
   label{display:block;font-family:"Anton",sans-serif;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;margin:1.1rem 0 .35rem;color:#4a4344}
-  label:first-of-type{margin-top:0}
-  input[type=text],input[type=email],input[type=url],input[type=number],input[type=password],textarea,select{
+  fieldset .check + .fila{margin-top:.4rem}
+  input[type=text],input[type=email],input[type=url],input[type=number],input[type=password],input[type=date],textarea,select{
     width:100%;padding:.6rem .7rem;border:1.5px solid var(--ink);background:#fff;
     font-family:"Libre Baskerville",Georgia,serif;font-size:.92rem;border-radius:0;
   }
@@ -49,6 +49,20 @@
   .barra-guardar{position:fixed;bottom:0;left:0;right:0;background:var(--ink);padding:1rem clamp(1rem,4vw,3rem);display:flex;align-items:center;gap:1rem;z-index:20}
   .barra-guardar .estado{color:var(--paper);font-style:italic;font-size:.85rem;flex:1}
   .subiendo{opacity:.5;pointer-events:none}
+  /* listas (videos, canciones, fechas…) */
+  .item{border:1.5px solid var(--ink);padding:.9rem;margin-bottom:.7rem;background:#fff}
+  .item .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.8rem}
+  .item label{margin-top:0}
+  .item .pie-item{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.8rem}
+  .item .pie-item .check{margin:0 auto 0 0}
+  .subt{font-family:"Anton",sans-serif;font-weight:400;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;margin:1.8rem 0 .7rem}
+  .privado{background:#efe8da;padding:.8rem 1rem;font-size:.82rem;line-height:1.6;margin-bottom:1rem}
+  /* guía */
+  .guia{border:2px solid var(--ink);margin-bottom:2rem;background:#fff}
+  .guia summary{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:.95rem;padding:1rem 1.2rem;cursor:pointer}
+  .guia dl{padding:0 1.2rem 1.2rem;font-size:.9rem;line-height:1.7}
+  .guia dt{font-weight:700;margin-top:1rem}
+  .guia dd{margin:0}
   /* candado de entrada */
   #login{position:fixed;inset:0;background:var(--paper);display:grid;place-items:center;padding:1.5rem;z-index:100}
   .login-caja{width:100%;max-width:420px;border:2px solid var(--ink);padding:2rem 1.8rem;text-align:center}
@@ -63,7 +77,12 @@
   .btn-cambiar{background:var(--yellow)!important;border-color:var(--ink)!important;color:var(--ink)!important;white-space:nowrap}
   .btn-cambiar:hover{background:var(--ink)!important;color:var(--paper)!important}
   .foto-item img{cursor:pointer}
-  @media(max-width:640px){.fila,.fila3{grid-template-columns:1fr}.foto-item{grid-template-columns:66px 1fr;grid-auto-rows:auto}.foto-item .acciones{grid-column:1/-1}}
+  @media(max-width:640px){.barra-guardar{flex-wrap:wrap;gap:.6rem;padding:.7rem 1rem}.barra-guardar .estado{flex:1 0 100%}.barra-guardar button{flex:1;font-size:.8rem;padding:.8rem .5rem}
+    .foto-item img{width:66px;height:52px}
+    .item .pie-item .check{flex:1 0 100%;margin-bottom:.4rem}
+    .fila,.fila3{gap:0}
+    .item button.mini,.foto-item button.mini,.dato-item button.mini{min-width:44px;min-height:44px}.dato-item{grid-template-columns:1fr}
+    header{flex-wrap:wrap}.fila,.fila3{grid-template-columns:1fr}.foto-item{grid-template-columns:66px 1fr;grid-auto-rows:auto}.foto-item>:has(>select){grid-column:1/-1}.foto-item .acciones{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -97,14 +116,36 @@
   <div class="aviso-clave">
     <b>Omar:</b> aquí cambias los textos, links y fotos de tu press kit.
     Para cambiar una foto: pícale a la foto o al botón amarillo <b>⟳ Cambiar</b>.
+    Con <b>Vista previa</b> revisas cómo queda sin que nadie más lo vea.
     Al final aprieta <b>GUARDAR CAMBIOS</b> y recarga tu página para verlo.
   </div>
+
+  <details class="guia">
+    <summary>Guía rápida: cómo hacer cada cosa</summary>
+    <dl>
+      <dt>Subir un video nuevo</dt>
+      <dd>Súbelo primero a YouTube. Aquí, en <b>Video</b>, pícale a <b>+ Agregar video</b>, pega el link completo y ponle título. Aparece en tu página cuando marcas <b>Visible en la página</b> y guardas.</dd>
+      <dt>Cambiar el video grande</dt>
+      <dd>En <b>Video</b>, borra lo que dice <b>Video principal</b> y pega el link del nuevo.</dd>
+      <dt>Preparar el disco sin enseñarlo</dt>
+      <dd>Llena la sección <b>El disco</b> y deja apagada la casilla <b>Mostrar</b>. Puedes guardar y regresar otro día. El día del lanzamiento la prendes y guardas.</dd>
+      <dt>Poner la música cuando ya salió</dt>
+      <dd>En Spotify: Compartir, Copiar link. Pégalo tal cual en <b>Link del disco en Spotify</b>.</dd>
+      <dt>Agregar una fecha</dt>
+      <dd>En <b>Para bookers</b>, pícale a <b>+ Agregar fecha</b>. Cuando pase, quítala con la ✕.</dd>
+      <dt>Compartir el rider o fotos en alta</dt>
+      <dd>Súbelos a Google Drive, ponlos en «Cualquier persona con el enlace» y pega ese link en <b>Materiales</b>.</dd>
+      <dt>Si algo sale mal</dt>
+      <dd>Mientras no guardes, tu página no cambia. Recarga el panel y vuelves a como estaba.</dd>
+    </dl>
+  </details>
 
   <div id="formulario"><!-- se genera con JS --></div>
 </main>
 
 <div class="barra-guardar">
   <span class="estado" id="estado">Cargando contenido…</span>
+  <button type="button" id="btnPrevia">Vista previa</button>
   <button class="rojo" id="btnGuardar" type="button">Guardar cambios</button>
 </div>
 </div>
@@ -114,6 +155,7 @@ const SUPA_URL = 'https://ajekywhnuepmqbxflala.supabase.co';
 const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFqZWt5d2hudWVwbXFieGZsYWxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzODgxOTIsImV4cCI6MjA5ODk2NDE5Mn0.A29frr_c1g0NLMtv3-S1IRWZvy5xXXMZW0pBkkZxcpk';
 const FN = SUPA_URL + '/functions/v1/omar-epk-guardar';
 
+let pintado = false;
 let D = null; // el contenido que se está editando
 
 const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
@@ -130,6 +172,104 @@ function campo(etq, path, tipo = 'text', nota = '') {
   if (tipo === 'number')
     return `<label>${etq}</label><input type="number" step="0.1" data-path="${path}" data-tipo="num" value="${esc(v)}">${nota ? `<p class="nota">${nota}</p>` : ''}`;
   return `<label>${etq}</label><input type="text" data-path="${path}" value="${esc(v)}">${nota ? `<p class="nota">${nota}</p>` : ''}`;
+}
+
+/* ---------- se pega el link completo y aquí se saca lo necesario ---------- */
+const LIMPIAR = {
+  yt: v => (v.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/) || [, v.trim()])[1],
+  track: v => (v.match(/track[\/:](\w+)/) || [, v.trim()])[1],
+  disco: v => { const m = v.match(/(album|track)[\/:](\w+)/); return m ? `${m[1]}/${m[2]}` : v.trim(); }
+};
+const VALIDO = { yt: /^[\w-]{11}$/, track: /^\w{22}$/, disco: /^(album|track)\/\w{22}$/ };
+
+/* ---------- listas: videos, canciones, fechas… ---------- */
+const LISTAS = {
+  capitulos: { campos: [['acto', 'Acto'], ['etiqueta', 'Etiqueta'], ['texto', 'Texto', 'area']], agregar: '+ Agregar acto' },
+  marquee: { campos: [['0', 'Texto grande'], ['1', 'Texto amarillo']], nuevo: () => ['', ''], agregar: '+ Agregar frase' },
+  plataformas: { campos: [['nombre', 'Plataforma'], ['url', 'Link (vacío = «pronto»)']], agregar: '+ Agregar plataforma' },
+  masVideos: { campos: [['id', 'Link de YouTube', 'yt'], ['titulo', 'Título'], ['nota', 'Nota']], visible: true, agregar: '+ Agregar video' },
+  'disco.canciones': { campos: [['titulo', 'Canción'], ['nota', 'Nota (ft., duración…)'], ['url', 'Link para escucharla']], agregar: '+ Agregar canción' },
+  'bookers.formatos': { campos: [['nombre', 'Formato (show, DJ set…)'], ['duracion', 'Duración'], ['texto', 'Qué incluye o necesita', 'area']], agregar: '+ Agregar formato' },
+  'bookers.fechas': { campos: [['lugar', 'Lugar o evento'], ['fecha', 'Fecha y ciudad']], agregar: '+ Agregar fecha' },
+  'bookers.materiales': { campos: [['nombre', 'Nombre (rider, fotos en alta…)'], ['url', 'Link']], agregar: '+ Agregar material' }
+};
+function lista(path) {
+  const L = LISTAS[path], arr = get(D, path);
+  return arr.map((x, i) => `<div class="item">
+    <div class="campos">${L.campos.map(([k, etq, tipo]) => {
+      const a = `data-path="${path}.${i}.${k}" aria-label="${etq}"`;
+      return `<div><label>${etq}</label>${tipo === 'area' ? `<textarea ${a}>${esc(x[k])}</textarea>`
+        : `<input type="text" ${a} ${tipo ? `data-tipo="${tipo}"` : ''} value="${esc(x[k])}">`}</div>`;
+    }).join('')}</div>
+    <div class="pie-item">
+      ${L.visible ? `<div class="check"><input type="checkbox" id="v-${path}-${i}" data-path="${path}.${i}.visible" ${x.visible ? 'checked' : ''}><label for="v-${path}-${i}" style="margin:0">Visible en la página</label></div>` : ''}
+      <button class="mini" type="button" data-lista-accion="-1" data-lista-path="${path}" data-i="${i}" aria-label="Subir">↑</button>
+      <button class="mini" type="button" data-lista-accion="1" data-lista-path="${path}" data-i="${i}" aria-label="Bajar">↓</button>
+      <button class="mini" type="button" data-lista-accion="x" data-lista-path="${path}" data-i="${i}" aria-label="Quitar">✕</button>
+    </div>
+  </div>`).join('') + `<button type="button" data-lista-accion="+" data-lista-path="${path}">${L.agregar}</button>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lista-accion]');
+  if (!b) return;
+  const path = b.dataset.listaPath, arr = get(D, path), i = +b.dataset.i, que = b.dataset.listaAccion;
+  if (que === '+') {
+    const L = LISTAS[path];
+    arr.push(L.nuevo ? L.nuevo() : { ...Object.fromEntries(L.campos.map(c => [c[0], ''])), ...(L.visible ? { visible: false } : {}) });
+  } else if (que === 'x') {
+    if (!confirm('¿Quitar este renglón?')) return;
+    arr.splice(i, 1);
+  } else {
+    const j = i + (+que);
+    if (j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  pintar();
+});
+
+/* ---------- lo apagado se guarda cifrado con la frase secreta ----------
+   La base de datos se puede leer desde fuera (así carga la página), por eso
+   el disco, bookers y videos que siguen ocultos nunca viajan en claro. */
+const aB64 = u => btoa(Array.from(new Uint8Array(u), c => String.fromCharCode(c)).join(''));
+const deB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function llave(clave, sal) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(clave), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: 600000 }, k,
+    { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function empacar(datos, clave) {
+  const pub = structuredClone(datos), oculto = {};
+  delete pub._borrador;
+  for (const k of ['disco', 'bookers']) {
+    if (!pub[k].activar) { oculto[k] = pub[k]; pub[k] = { activar: false }; }
+  }
+  const vids = pub.masVideos.map((v, i) => ({ i, v })).filter(x => !x.v.visible);
+  if (vids.length) { oculto.videos = vids; pub.masVideos = pub.masVideos.filter(v => v.visible); }
+  if (Object.keys(oculto).length) {
+    const sal = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await llave(clave, sal),
+      new TextEncoder().encode(JSON.stringify(oculto)));
+    pub._borrador = { sal: aB64(sal), iv: aB64(iv), datos: aB64(c) };
+  }
+  return pub;
+}
+const VACIO = {
+  disco: { activar: false, titulo: '', aparte: '', estreno: '', fecha: '', texto: '', portada: '', spotify: '', enlace: '', boton: 'Escuchar el disco', canciones: [] },
+  bookers: { activar: false, intro: '', bio: '', boton: 'Pedir fecha', formatos: [], fechas: [], materiales: [] }
+};
+async function desempacar(datos, clave) {
+  let oculto = {};
+  const b = datos._borrador;
+  if (b) {
+    const t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(b.iv) }, await llave(clave, deB64(b.sal)), deB64(b.datos));
+    oculto = JSON.parse(new TextDecoder().decode(t));
+  }
+  delete datos._borrador;
+  for (const k of ['disco', 'bookers']) datos[k] = { ...structuredClone(VACIO[k]), ...datos[k], ...oculto[k] };
+  datos.masVideos = datos.masVideos || [];
+  (oculto.videos || []).forEach(({ i, v }) => datos.masVideos.splice(i, 0, v));
+  if (datos.videoAparte == null) datos.videoAparte = 'estreno 2026';
+  return datos;
 }
 
 const BOTONES_FOTO = `
@@ -181,6 +321,8 @@ function filaNumeralia(n, i) {
 }
 
 function pintar() {
+  if (pintado) sinGuardar = true;
+  pintado = true;
   document.getElementById('formulario').innerHTML = `
   <fieldset>
     <legend>Portada</legend>
@@ -192,46 +334,81 @@ function pintar() {
       <p class="nota">Se sube y reemplaza al guardar. Ideal: foto vertical.</p></div>
     </div>
     ${campo('Pie de la foto principal', 'heroPie')}
+    <label>Etiquetas bajo tu nombre (separadas por punto y coma)</label>
+    <input type="text" data-path="roles" data-tipo="roles" value="${esc(D.roles.join('; '))}">
+    <p class="subt">Cinta negra que se desliza</p>
+    ${lista('marquee')}
     ${campo('La página oscurece al bajar (día → noche)', 'diaNoche', 'check')}
     ${campo('Luna 3D al abrir la página', 'intro.activar', 'check')}
     ${campo('Segundos de la luna', 'intro.duracionSegundos', 'number')}
   </fieldset>
 
   <fieldset>
-    <legend>Acto 01 — El universo</legend>
+    <legend>El universo</legend>
     ${campo('Texto grande', 'manifiesto', 'textarea', 'Puedes usar &lt;em&gt;palabras&lt;/em&gt; para ponerlas en rojo.')}
     ${campo('Nota chica', 'manifiestoNota', 'textarea')}
-    ${D.capitulos.map((c, i) => `
-      <div class="fila3">
-        <div>${campo('Acto ' + (i + 1), `capitulos.${i}.acto`)}</div>
-        <div>${campo('Etiqueta', `capitulos.${i}.etiqueta`)}</div>
-        <div>${campo('Texto', `capitulos.${i}.texto`)}</div>
-      </div>`).join('')}
+    <p class="subt">Actos</p>
+    ${lista('capitulos')}
   </fieldset>
 
   <fieldset>
-    <legend>Acto 02 — Música</legend>
-    ${D.plataformas.map((p, i) => campo('Link de ' + p.nombre, `plataformas.${i}.url`, 'text', i < 3 ? 'Déjalo vacío para mostrar "pronto".' : '')).join('')}
-    ${campo('ID de canción de Spotify (player)', 'spotifyTrackId', 'text', 'Lo que va después de /track/ en el link de la canción.')}
+    <legend>El disco</legend>
+    <p class="privado">Mientras «Mostrar» esté apagado, los textos y links de esta sección se guardan cifrados y no salen en tu página.
+      La portada sí queda en internet con un link difícil de adivinar: si es muy secreta, súbela hasta el lanzamiento.</p>
+    ${campo('Mostrar el disco en la página', 'disco.activar', 'check')}
+    <div class="fila">
+      <div>${campo('Título del disco', 'disco.titulo')}</div>
+      <div>${campo('Texto chico a la derecha', 'disco.aparte')}</div>
+    </div>
+    <div class="fila">
+      <div>${campo('Estreno (como quieres que se lea)', 'disco.estreno', 'text', 'Ej.: Junio 2027')}</div>
+      <div><label>Fecha exacta (opcional)</label><input type="date" data-path="disco.fecha" value="${esc(D.disco.fecha)}"><p class="nota">Si la pones, sale cuántos días faltan.</p></div>
+    </div>
+    ${campo('De qué trata', 'disco.texto', 'textarea')}
+    <label>Portada</label>
+    <div class="foto-item" style="grid-template-columns:86px 1fr">
+      ${D.disco.portada ? `<img id="portadaPrev" src="${esc(D.disco.portada)}" alt="">` : '<span class="nota">sin portada</span>'}
+      <div><button type="button" id="btnPortada">Subir portada</button> ${D.disco.portada ? '<button type="button" id="btnSinPortada">Quitar</button>' : ''}</div>
+    </div>
+    <p class="subt">Canciones</p>
+    ${lista('disco.canciones')}
+    <div class="fila">
+      <div><label>Link del disco en Spotify</label><input type="text" data-path="disco.spotify" data-tipo="disco" value="${esc(D.disco.spotify)}"><p class="nota">Pega el link completo cuando ya haya salido.</p></div>
+      <div>${campo('Link del botón', 'disco.enlace', 'text', 'Pre-save antes de salir; después, tu link a todas las plataformas.')}</div>
+    </div>
+    ${campo('Texto del botón', 'disco.boton')}
+  </fieldset>
+
+  <fieldset>
+    <legend>Música</legend>
+    ${lista('plataformas')}
+    <label style="margin-top:1.8rem">Canción de Spotify que suena en la página</label>
+    <input type="text" data-path="spotifyTrackId" data-tipo="track" value="${esc(D.spotifyTrackId)}">
+    <p class="nota">Pega el link completo de la canción.</p>
     ${campo('Texto bajo el player', 'cancionDestacada')}
     ${campo('Nota de la sección', 'musicaNota', 'textarea')}
   </fieldset>
 
   <fieldset>
-    <legend>Acto 03 — El video</legend>
+    <legend>Video</legend>
     <div class="fila">
-      <div>${campo('ID del video de YouTube', 'videoYouTubeId', 'text', 'Lo que va después de youtu.be/')}</div>
+      <div><label>Video principal</label><input type="text" data-path="videoYouTubeId" data-tipo="yt" value="${esc(D.videoYouTubeId)}"><p class="nota">Pega el link completo de YouTube.</p></div>
       <div>${campo('Subtítulo amarillo', 'videoSub')}</div>
     </div>
     <div class="fila">
       <div>${campo('Título', 'videoTitulo')}</div>
       <div>${campo('Título en rojo', 'videoTituloRojo')}</div>
     </div>
-    ${campo('Pie del video', 'videoPie')}
+    <div class="fila">
+      <div>${campo('Pie del video', 'videoPie')}</div>
+      <div>${campo('Texto chico a la derecha', 'videoAparte')}</div>
+    </div>
+    <p class="subt">Más videos</p>
+    ${lista('masVideos')}
   </fieldset>
 
   <fieldset>
-    <legend>Acto 04 — Fotos</legend>
+    <legend>Fotos</legend>
     <div id="listaFotos">${D.galeria.map(filaFoto).join('')}</div>
     <button type="button" id="btnAgregarFoto">+ Agregar foto</button>
     <p class="nota">Ancho 4–5 para fotos verticales, 6–8 para horizontales. Con ↑ ↓ cambias el orden.</p>
@@ -243,7 +420,21 @@ function pintar() {
   </fieldset>
 
   <fieldset>
-    <legend>Acto 05 — Para marcas (patrocinios)</legend>
+    <legend>Para bookers</legend>
+    ${campo('Mostrar esta sección en la página', 'bookers.activar', 'check')}
+    ${campo('Texto de introducción', 'bookers.intro', 'textarea')}
+    <p class="subt">Formatos de show</p>
+    ${lista('bookers.formatos')}
+    <p class="subt">Fechas</p>
+    ${lista('bookers.fechas')}
+    <p class="subt">Materiales</p>
+    ${lista('bookers.materiales')}
+    ${campo('Biografía corta', 'bookers.bio', 'textarea', 'La copian con un botón para sus carteles y boletines.')}
+    ${campo('Texto del botón', 'bookers.boton')}
+  </fieldset>
+
+  <fieldset>
+    <legend>Para marcas (patrocinios)</legend>
     ${campo('Mostrar esta sección en la página', 'marcas.activar', 'check')}
     ${campo('Texto de introducción', 'marcas.intro', 'textarea', 'Lo que le dices a las marcas (tequila, cerveza…) para patrocinar tus eventos.')}
     <label style="margin-top:1.4rem">Numeralia (los números de tus eventos)</label>
@@ -257,7 +448,7 @@ function pintar() {
   </fieldset>
 
   <fieldset>
-    <legend>Acto 06 — Contacto</legend>
+    <legend>Contacto</legend>
     <div class="fila">
       <div>${campo('Correo', 'correo')}</div>
       <div>${campo('Pie de página', 'piePagina')}</div>
@@ -274,6 +465,9 @@ function pintar() {
     D.heroFoto = url;
     document.getElementById('heroPrev').src = url;
   });
+  document.getElementById('btnPortada').onclick = () => subirFoto(url => { D.disco.portada = url; pintar(); });
+  const sinPortada = document.getElementById('btnSinPortada');
+  if (sinPortada) sinPortada.onclick = () => { D.disco.portada = ''; pintar(); };
   document.getElementById('btnAgregarFoto').onclick = () => subirFoto(url => {
     D.galeria.push({ archivo: url, serie: 'Nueva', tam: 6 });
     pintar();
@@ -322,9 +516,30 @@ document.addEventListener('input', e => {
   const p = e.target.dataset.path;
   if (!p || !D) return;
   let v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-  if (e.target.dataset.tipo === 'num') v = parseFloat(v) || 0;
+  const tipo = e.target.dataset.tipo;
+  if (tipo === 'num') v = parseFloat(v) || 0;
+  if (tipo === 'roles') v = v.split(';').map(t => t.trim()).filter(Boolean);
+  if (LIMPIAR[tipo]) v = LIMPIAR[tipo](v);
   set(D, p, v);
+  sinGuardar = true;
 });
+/* al salir del campo se ve el dato ya limpio, y avisa si el link no sirve */
+document.addEventListener('change', e => {
+  const tipo = e.target.dataset.tipo;
+  if (!LIMPIAR[tipo] || !D) return;
+  const v = get(D, e.target.dataset.path);
+  e.target.value = v;
+  if (v && !VALIDO[tipo].test(v)) estado('Ese link no parece ser de ' + (tipo === 'yt' ? 'un video de YouTube.' : 'Spotify.') + ' Revísalo antes de guardar.');
+});
+let sinGuardar = false;
+addEventListener('beforeunload', e => { if (sinGuardar) e.preventDefault(); });
+
+/* ---------- vista previa: se queda en este navegador ---------- */
+document.getElementById('btnPrevia').onclick = () => {
+  if (!D) return;
+  localStorage.setItem('omarPrevia', JSON.stringify(D));
+  window.open('/?previa=1', 'omarPrevia');
+};
 
 /* ---------- subir foto (se reduce y convierte a webp en el navegador) ---------- */
 function subirFoto(alTerminar) {
@@ -334,7 +549,7 @@ function subirFoto(alTerminar) {
   inp.onchange = async () => {
     const f = inp.files[0];
     if (!f) return;
-    const clave = document.getElementById('clave').value;
+    const clave = document.getElementById('clave').value.trim();
     if (!clave) return alert('Primero escribe tu frase secreta (arriba).');
     estado('Subiendo foto…');
     document.body.classList.add('subiendo');
@@ -373,19 +588,21 @@ function subirFoto(alTerminar) {
 
 /* ---------- guardar ---------- */
 document.getElementById('btnGuardar').onclick = async () => {
-  const clave = document.getElementById('clave').value;
+  const clave = document.getElementById('clave').value.trim();
   if (!clave) return alert('Escribe tu frase secreta (arriba).');
+  if (!D) return alert('El contenido no cargó. Recarga el panel antes de guardar.');
   estado('Guardando…');
   document.body.classList.add('subiendo');
   try {
     const r = await fetch(FN, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: SUPA_ANON, authorization: 'Bearer ' + SUPA_ANON },
-      body: JSON.stringify({ clave, data: D })
+      body: JSON.stringify({ clave, data: await empacar(D, clave) })
     });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || r.status);
     sessionStorage.setItem('omarClave', clave);
+    sinGuardar = false;
     estado('✓ Guardado. Recarga la página del press kit para verlo.');
   } catch (err) {
     estado('✗ ' + (err.message === 'clave incorrecta' ? 'Frase secreta incorrecta.' : 'Error: ' + err.message));
@@ -397,12 +614,19 @@ function estado(t) { document.getElementById('estado').textContent = t; }
 
 /* ---------- cargar el contenido y mostrar el editor ---------- */
 async function cargar() {
+  let datos = null;
   try {
     const r = await fetch(`${SUPA_URL}/rest/v1/omar_epk?id=eq.1&select=data`, {
       headers: { apikey: SUPA_ANON, authorization: 'Bearer ' + SUPA_ANON }
     });
     const filas = await r.json();
-    D = filas[0].data;
+    datos = filas[0].data;
+    try { datos = await desempacar(datos, inputClave.value.trim()); }
+    catch (e) {
+      estado('No se pudo abrir lo que tenías oculto: la frase secreta cambió. No se cambió nada; avísale a Fer.');
+      return;
+    }
+    D = datos;
     /* si el contenido guardado aún no tiene la sección de marcas, se inicializa */
     if (!D.marcas) D.marcas = { activar: false, intro: '', numeralia: [], fotos: [], ctaTexto: 'Pedir kit de patrocinio' };
     pintar();
@@ -448,6 +672,7 @@ inputClave.addEventListener('keydown', e => { if (e.key === 'Enter') entrar(fals
 document.getElementById('salir').onclick = e => {
   e.preventDefault();
   sessionStorage.removeItem('omarClave');
+  localStorage.removeItem('omarPrevia');
   location.reload();
 };
 

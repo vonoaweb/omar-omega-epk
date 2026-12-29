@@ -82,6 +82,28 @@ window.CONTENIDO = {
   videoSub: "Cabaret, Visiō — popurrí en vivo de cuatro canciones.",
   videoPie: "Producción independiente. Dirección y arte: estudio The Omar Omega.",
 
+  videoAparte: "estreno 2026",
+  // Más videos debajo del principal. "id" = lo que va después de youtu.be/
+  // { id: "", titulo: "", nota: "", visible: true }
+  masVideos: [],
+
+  /* ---------- EL DISCO (apagado hasta el lanzamiento) ---------- */
+  disco: {
+    activar: false,
+    titulo: "", aparte: "", estreno: "", fecha: "", texto: "",
+    portada: "", spotify: "", enlace: "", boton: "Escuchar el disco",
+    canciones: []      // { titulo: "", nota: "", url: "" }
+  },
+
+  /* ---------- PARA BOOKERS (apagado hasta tener los datos) ---------- */
+  bookers: {
+    activar: false,
+    intro: "", bio: "", boton: "Pedir fecha",
+    formatos: [],      // { nombre: "", duracion: "", texto: "" }
+    fechas: [],        // { lugar: "", fecha: "" }
+    materiales: []     // { nombre: "", url: "" }
+  },
+
   /* ---------- ACTO 04: FOTOS ---------- */
   // "tam" = qué tan ancha se ve cada foto en computadora (4 a 8).
   //   4 ó 5 → angosta (mejor para fotos VERTICALES)

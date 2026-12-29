@@ -90,6 +90,17 @@ function jsonLd(C) {
       url: `https://open.spotify.com/track/${C.spotifyTrackId}`,
     });
   }
+  const L = C.disco;
+  if (L && L.activar && L.titulo) {
+    datos['@graph'].push({
+      '@type': 'MusicAlbum',
+      name: L.titulo,
+      byArtist: { '@id': `${SITIO}/#artista` },
+      image: L.portada || undefined,
+      datePublished: L.fecha || undefined,
+      track: (L.canciones || []).filter((x) => x.titulo).map((x) => ({ '@type': 'MusicRecording', name: x.titulo })),
+    });
+  }
   return JSON.stringify(datos).replace(/</g, '\\u003c');
 }
 
@@ -106,7 +117,21 @@ function rellenar(resp, C) {
   const numeralia = (M.numeralia || []).map((n) =>
     `<article><p class="cifra">${esc(n.cifra)}</p><p>${esc(n.etiqueta)}</p></article>`).join('');
 
+  /* disco, bookers y videos extra: solo lo que Omar ya prendió en el panel */
+  const L = C.disco && C.disco.activar ? C.disco : null;
+  const B = C.bookers && C.bookers.activar ? C.bookers : null;
+  const parrafos = (...t) => t.filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join('');
+  const lista = (arr) => (arr.length ? `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+  const videos = (C.masVideos || []).filter((v) => v.id && v.visible);
+
   return new HTMLRewriter()
+    .on('#masVideos', html(videos.map((v) =>
+      `<a href="https://youtu.be/${esc(v.id)}">${esc(v.titulo)}</a>`).join(' ')))
+    .on('#discoCuerpo', html(L ? `<div><h3>${esc(L.titulo)}</h3>${parrafos(L.estreno, L.texto)}${lista((L.canciones || []).map((x) => x.titulo).filter(Boolean))}</div>` : ''))
+    .on('#bookersCuerpo', html(B ? parrafos(B.intro)
+      + lista((B.formatos || []).filter((x) => x.nombre).map((x) => [x.nombre, x.duracion, x.texto].filter(Boolean).join(': ')))
+      + lista((B.fechas || []).filter((x) => x.lugar).map((x) => [x.lugar, x.fecha].filter(Boolean).join(', ')))
+      + parrafos(B.bio) : ''))
     .on('[data-c]', { element(el) { el.setInnerContent(esc(C[el.getAttribute('data-c')]), { html: true }); } })
     .on('[data-html]', { element(el) { el.setInnerContent(String(C[el.getAttribute('data-html')] ?? ''), { html: true }); } })
     .on('#heroMeta', html((C.roles || []).map((r) => `<span>${esc(r)}</span>`).join('')))
@@ -147,6 +172,17 @@ function llmsTxt(C) {
     ...(C.plataformas || []).filter((p) => p.url).map((p) => `- [${p.nombre}](${p.url})`),
     '',
   ];
+  const videos = (C.masVideos || []).filter((v) => v.id && v.visible);
+  if (videos.length) lineas.push('## Videos', ...videos.map((v) => `- [${v.titulo}](https://youtu.be/${v.id})`), '');
+  if (C.disco && C.disco.activar && C.disco.titulo) {
+    lineas.push(`## Disco: ${C.disco.titulo}`, C.disco.estreno || '', C.disco.texto || '',
+      ...(C.disco.canciones || []).filter((x) => x.titulo).map((x, i) => `${i + 1}. ${x.titulo}`), '');
+  }
+  if (C.bookers && C.bookers.activar) {
+    lineas.push('## Para bookers', C.bookers.intro || '',
+      ...(C.bookers.formatos || []).filter((x) => x.nombre).map((x) => `- ${[x.nombre, x.duracion, x.texto].filter(Boolean).join(': ')}`),
+      ...(C.bookers.fechas || []).filter((x) => x.lugar).map((x) => `- Fecha: ${[x.lugar, x.fecha].filter(Boolean).join(', ')}`), '');
+  }
   if (C.marcas && C.marcas.activar !== false) {
     lineas.push('## Showcases y marcas', sinHtml(C.marcas.intro),
       ...(C.marcas.numeralia || []).map((n) => `- ${n.cifra}: ${n.etiqueta}`), '');
